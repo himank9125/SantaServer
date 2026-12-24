@@ -28,6 +28,10 @@ const userSchema = new mongoose.Schema(
       default: "",
       trim: true,
     },
+    profilePicture: {
+      type: String,
+      default: "",
+    },
     role: {
       type: String,
       enum: ["user", "manager"],
@@ -46,6 +50,7 @@ userSchema.methods.toSafeJSON = function () {
     email: this.email,
     teamName: this.teamName,
     wishlist: this.wishlist,
+    profilePicture: this.profilePicture,
     role: this.role,
     createdAt: this.createdAt,
   };

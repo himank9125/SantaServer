@@ -1,7 +1,21 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
+const cloudinary = require("../config/cloudinary");
 const { getActiveEvent } = require("../utils/santa");
+
+function uploadToCloudinary(buffer, folder = "secret-santa/profiles") {
+  return new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      { folder, resource_type: "image" },
+      (err, result) => {
+        if (err) return reject(err);
+        resolve(result);
+      }
+    );
+    stream.end(buffer);
+  });
+}
 
 function signToken(user) {
   return jwt.sign(
@@ -54,6 +68,12 @@ exports.register = async (req, res) => {
       return res.status(409).json({ message: "Email is already registered" });
     }
 
+    let profilePicture = "";
+    if (req.file) {
+      const uploadResult = await uploadToCloudinary(req.file.buffer);
+      profilePicture = uploadResult.secure_url;
+    }
+
     const passwordHash = await bcrypt.hash(String(password), 10);
 
     // Role is always forced to "user"; no manager registration via API.
@@ -63,6 +83,7 @@ exports.register = async (req, res) => {
       passwordHash,
       teamName: String(teamName).trim(),
       wishlist: wishlist ? String(wishlist).trim() : "",
+      profilePicture,
       role: "user",
     });
 
