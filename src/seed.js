@@ -10,12 +10,12 @@ const EVENT_CONFIG = {
   year: Number(process.env.EVENT_YEAR) || 2026,
   registration: {
     // 28 Dec 2026, 09:00 - 17:00 IST
-    start: new Date("2026-12-28T09:00:00+05:30"),
+    start: new Date("2026-12-23T09:00:00+05:30"),
     end: new Date("2026-12-28T17:00:00+05:30"),
   },
   reveal: {
     // From 29 Dec 2026, 09:00 IST (stays open afterwards)
-    start: new Date("2026-12-29T09:00:00+05:30"),
+    start: new Date("2026-12-23T09:00:00+05:30"),
     end: null,
   },
   guess: {
@@ -24,7 +24,7 @@ const EVENT_CONFIG = {
     end: new Date("2026-12-31T14:00:00+05:30"),
   },
   // 31 Dec 2026, 16:00 IST
-  finalRevealAt: new Date("2026-12-31T16:00:00+05:30"),
+  finalRevealAt: new Date("2026-12-33T16:00:00+05:30"),
 };
 
 async function seed() {
