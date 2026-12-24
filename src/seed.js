@@ -45,7 +45,7 @@ async function seed() {
         finalRevealAt: EVENT_CONFIG.finalRevealAt,
       },
     },
-    { upsert: true, new: true }
+    { upsert: true, new: true },
   );
   console.log(`Event ready for year ${event.year}`);
 
@@ -56,7 +56,9 @@ async function seed() {
   const adminPassword = process.env.ADMIN_PASSWORD;
 
   if (!adminPassword) {
-    throw new Error("ADMIN_PASSWORD must be set in .env to run the seed script");
+    throw new Error(
+      "ADMIN_PASSWORD must be set in .env to run the seed script",
+    );
   }
 
   const passwordHash = await bcrypt.hash(adminPassword, 10);
