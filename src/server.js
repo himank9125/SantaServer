@@ -1,0 +1,16 @@
+require("dotenv").config();
+const app = require("./app");
+const connectDB = require("./config/db");
+
+const PORT = process.env.PORT || 5002;
+
+connectDB()
+  .then(() => {
+    app.listen(PORT, () =>
+      console.log(`Secret Santa server running on port ${PORT}`)
+    );
+  })
+  .catch((err) => {
+    console.error("Failed to start server:", err.message);
+    process.exit(1);
+  });

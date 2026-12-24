@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.venv
+.venv/lib/python3.11/site-packages
+.venv/lib/python3.11/site-packages/*
+venv/
+venv/lib/python3.11/site-packages
+venv/lib/python3.11/site-packages/*
+__pycache__
+node_modules
