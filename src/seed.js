@@ -20,11 +20,11 @@ const EVENT_CONFIG = {
   },
   guess: {
     // 31 Dec 2026, 09:00 - 14:00 IST
-    start: new Date("2026-12-31T09:00:00+05:30"),
+    start: new Date("2026-12-23T09:00:00+05:30"),
     end: new Date("2026-12-31T14:00:00+05:30"),
   },
   // 31 Dec 2026, 16:00 IST
-  finalRevealAt: new Date("2026-12-33T16:00:00+05:30"),
+  finalRevealAt: new Date("2026-12-23T16:00:00+05:30"),
 };
 
 async function seed() {
